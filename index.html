@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI提示词市集</title>
+    <!-- 引入外部CSS文件（稍后创建） -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">AI提示词市集</h1>
+            <ul class="nav-links">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">所有模板</a></li>
+                <li><a href="#">登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <main class="container">
+        <h2>热门提示词模板</h2>
+        <div class="card-grid" id="prompt-grid">
+            <!-- 模板卡片会由JavaScript动态生成 -->
+        </div>
+    </main>
+
+    <!-- AI优化工具区 -->
+    <section class="optimizer-section">
+        <div class="container">
+            <h2>AI提示词优化器</h2>
+            <p>输入你初步的想法，AI帮你优化成高质量提示词</p>
+            <textarea id="user-input" placeholder="例如：写一个关于猫的故事..."></textarea>
+            <button id="optimize-btn">优化</button>
+            <div id="output" class="output-box"></div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 AI提示词市集. 让AI更懂你。</p>
+        </div>
+    </footer>
+
+    <!-- 引入外部JavaScript文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
