@@ -43,13 +43,32 @@ function renderCards() {
 document.addEventListener('DOMContentLoaded', renderCards);
 
 // AI优化功能（稍后实现）
-document.getElementById('optimize-btn').addEventListener('click', function() {
+document.getElementById('optimize-btn').addEventListener('click', async function() {
     const input = document.getElementById('user-input').value;
     const output = document.getElementById('output');
     if (!input.trim()) {
         output.innerHTML = '请输入一些内容';
         return;
     }
-    // 暂时模拟优化结果
-    output.innerHTML = `优化后的提示词：请提供高质量的${input}，要求详细、具体，包含示例。`;
+    
+    output.innerHTML = '优化中...';
+    
+    try {
+        const response = await fetch('https://hnyue.hn-yue.workers.dev/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ prompt: input })
+        });
+        
+        const data = await response.json();
+        if (data.error) {
+            output.innerHTML = `错误：${data.error}`;
+        } else {
+            output.innerHTML = data.result;
+        }
+    } catch (error) {
+        output.innerHTML = '请求失败，请稍后重试。';
+    }
 });
